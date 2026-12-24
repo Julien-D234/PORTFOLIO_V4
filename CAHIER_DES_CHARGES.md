@@ -60,7 +60,7 @@ Test de parité des clés fr/en. Contenu éditorial traduit en base avec repli f
 
 ## 5. Sécurité (priorité absolue)
 
-- CSP à nonce par requête (`src/lib/csp.ts` + `src/proxy.ts`) ; en-têtes dans `next.config.ts` (HSTS preload,
+- CSP à nonce par requête (`src/lib/csp.ts` + `src/proxy.ts`) ; en-têtes dans `next.config.ts` (HSTS limité au site,
   nosniff, XFO DENY, Referrer-Policy, Permissions-Policy, COOP/CORP, `poweredByHeader: false`). Le matcher de
   `proxy.ts` exclut `api`, `media/`, `_next/static`, `_next/image`, `favicon.ico` et les fichiers.
 - Contrôle d'accès **côté serveur uniquement** (`src/server/guards.ts`) : session relue en base à chaque requête ;
@@ -129,7 +129,7 @@ Maquette `maquettes/projets-v2.html` (clair + sombre) **obligatoire avant** d'ap
   `app` (non-root, read-only, volume `media:/data/media`) + `db` (postgres:17-alpine, non exposé, healthcheck) +
   `migrate` (applique les migrations au démarrage, `service_completed_successfully`) + `caddy` (ports 80/443,
   TLS Let's Encrypt auto, redirect www → racine).
-- Tâches serveur (cron root) : `docker system prune` hebdomadaire, contrôle `/api/health`. **Sauvegardes :
+- Tâches serveur (cron root) : nettoyage hebdomadaire des images et du cache Docker, contrôle `/api/health`. **Sauvegardes :
   différées volontairement** (pas de `backup.sh` pour l'instant ; à remettre en place plus tard : pg_dump + médias,
   local 14 j puis copie offsite chiffrée + test de restauration — risque accepté entre-temps, voir `SECURITY.md`).
 - Procédure de redéploiement : backup image précédente (`docker tag`), transfert du code, rebuild, vérif

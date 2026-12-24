@@ -1,6 +1,6 @@
 # ROADMAP — PORTFOLIO_V4
 
-Dernière mise à jour : étape 7 (mini-jeux) reportée et gelée. Tâche en cours et avancement détaillé : `roadmap_current.md`.
+Dernière mise à jour : étape 8 (production) préparée, étape 7 (mini-jeux) reportée et gelée. Tâche en cours et avancement détaillé : `roadmap_current.md`.
 
 ## Vue d'ensemble
 
@@ -10,10 +10,10 @@ Dernière mise à jour : étape 7 (mini-jeux) reportée et gelée. Tâche en cou
 | 2 | Authentification + rôles user/admin + garde-fous | ✅ fait (mergé via PR #11) | 100 % |
 | 3 | Pages connexion / changement de mot de passe / déconnexion | ✅ fait (mergé via PR #12) | 100 % |
 | 4 | Administration des comptes (liste, détail, actions, invitations, audit, page welcome) | ✅ fait (mergé via PR #13) | 100 % |
-| 5 | Projets (public immersif + détail + admin + upload médias) + charte V2 appliquée | 🟡 en cours | voir `roadmap_current.md` |
-| 6 | Profil utilisateur (mot de passe, langue ; stats par jeu rattachées plus tard à l'étape 7) | 🟡 en cours | voir `roadmap_current.md` |
+| 5 | Projets (public immersif + détail + admin + upload médias) + charte V2 appliquée | ✅ fait (mergé via PR #14) | 100 % |
+| 6 | Profil utilisateur (mot de passe, langue ; stats par jeu rattachées plus tard à l'étape 7) | ✅ fait (mergé via PR #15) | 100 % |
 | 7 | Mini-jeux (sélection + API de remontée de stats) — **jeux ajoutés au fil du temps** via la table `game` (alimentée dynamiquement, aucun jeu en dur dans le code) | ⏸️ reportée par Julien | code conservé, désactivé (`GAMES_ENABLED`) |
-| 8 | Production : VPS Debian 12 (provisionnement, durcissement, déploiement, tâches serveur) | ⬜ à faire | VPS à provisionner |
+| 8 | Production : VPS Debian 12 existant, partagé avec un serveur de jeu | 🟡 en cours | procédure prête (`DEPLOIEMENT.md`), rien d'exécuté sur le VPS |
 
 ## Tâches transverses / différées
 
@@ -45,7 +45,7 @@ pages et API en 404, lien admin et stats du profil masqués. À traiter **avant*
   Vitest/PGlite + i18n maison fr/en + Docker/Caddy.
 - Architecture **briques remplaçables** (ports/adapters, voir `AGENTS.md`).
 - Dépôt `Julien-D234/PORTFOLIO_V4`, livraison par **branche + PR** vers `main`.
-- Production : **VPS Debian 12 à provisionner** (étape 8) ; Docker via repo officiel, `unattended-upgrades`, UFW
+- Production : **VPS Debian 12 existant** (étape 8) ; Docker via repo officiel, `unattended-upgrades`, UFW
   22/80/443 tcp+udp, SSH clé seule, **pas de fail2ban**, build sur le VPS, migrations au démarrage.
 - **Pas de sauvegarde pour l'instant** (voir tableau ci-dessus).
 - **Ordre des étapes acté** : profil (étape 6) avant mini-jeux (étape 7) ; les stats par jeu seront rattachées au

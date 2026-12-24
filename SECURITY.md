@@ -9,7 +9,7 @@ Projet personnel de Julien (GitHub `Julien-D234`). Pour signaler un problème de
 
 - **CSP stricte à nonce** par requête (`src/lib/csp.ts`, posée par `src/proxy.ts`) : pas de `style=` inline dans le JSX
   (classes Tailwind ; les modifs CSSOM en JS restent permises).
-- **En-têtes** (`next.config.ts`) : HSTS preload, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+- **En-têtes** (`next.config.ts`) : HSTS (site seul, sans sous-domaines), `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`,
   `Permissions-Policy` (caméra/micro/géoloc/paiement/usb vides), COOP/CORP `same-origin`, `poweredByHeader: false`.
 - **Contrôle d'accès serveur uniquement** : `src/server/guards.ts` (`requireUser` / `requireAdmin` / `requireApi`),
   session relue en base à chaque requête (ban/rôle immédiats), non-admin → 404 sur les pages admin.
@@ -22,7 +22,7 @@ Projet personnel de Julien (GitHub `Julien-D234`). Pour signaler un problème de
   expiration 48 h, consommation atomique, `Referrer-Policy: no-referrer` + `no-store` sur la page d'activation.
 - **Médias** : upload vérifié par octets magiques (JPEG/PNG/WebP, SVG/GIF refusés), recompression WebP via `sharp`
   (EXIF supprimé, plafond de pixels), stockage hors `public/`, service par id aléatoire avec 404 indiscernable.
-- **Conteneurs** : app non-root, FS read-only, `cap_drop: ALL`, `no-new-privileges`, Postgres non exposé,
+- **Conteneurs** : app non-root, FS read-only, `cap_drop: ALL`, `no-new-privileges`, Postgres non exposé, app publiée seulement via Caddy (port 3000 limité à `127.0.0.1` hors prod),
   `npm audit --omit=dev --audit-level=high` en CI.
 - **Secrets** : jamais dans git ni dans les logs ; `.env` généré sur place (`openssl`), `.env` dans `.gitignore`.
 - **API v1 jeux** — désactivée pour l'instant (404 avant tout accès BDD, `GAMES_ENABLED`) ; règles prévues à la reprise (`/api/v1/games/{slug}/*`, 100 % POST) : `start` exige la clé API du jeu (`x-api-key`, seul le hash

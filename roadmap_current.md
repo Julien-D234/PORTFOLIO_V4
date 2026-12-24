@@ -1,3 +1,17 @@
+# Étape 8 : production
+
+Branche : `vibe/deploiement` (basée sur `vibe/gel-mini-jeux`, remplace `vibe/etape-8-prod`) · plan validé par Julien.
+
+- [x] Redémarrage automatique, rotation des logs, limites mémoire (le VPS héberge aussi un serveur de jeu)
+- [x] `.env` généré sur le VPS (`scripts/init-env.sh`), port 3000 jamais exposé
+- [x] `/api/health` teste la base (503 si coupée) ; une coupure de Postgres ne fait plus planter l'app
+- [x] HSTS limité au site
+- [x] CI : pile de production complète en HTTPS (`scripts/ci-stack.sh`)
+- [x] `DEPLOIEMENT.md` réécrit : compte admin, mises à jour avec migrations, retour arrière
+- [ ] Merge des trois PR, puis exécution sur le VPS étape par étape avec Julien
+
+---
+
 # Gel des mini-jeux
 
 Branche : `vibe/gel-mini-jeux` (basée sur `vibe/fix-styles`, à merger après elle) · validé par Julien.
