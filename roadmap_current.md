@@ -1,3 +1,19 @@
+# Correctif en cours — styles et déconnexion
+
+Branche : `vibe/fix-styles` · validé par Julien (« go styles »), PR à ouvrir.
+
+- [x] Tailwind activé (`@tailwindcss/turbopack` dans `next.config.ts`) : aucun utilitaire n'était généré auparavant
+- [x] Tailles `text-13px` → `text-[13px]`, suppression de tous les `style=` inline (bloqués par la CSP)
+- [x] Bouton de déconnexion affiché (admin + profil) et réparé (415 sans corps JSON), erreur visible en cas d'échec
+- [x] Page d'invitation : avertissement si une session est déjà ouverte
+- [x] 404 maison traduite (celle de Next violait la CSP)
+- [x] Build standalone allégé (sources et docs n'y sont plus copiées)
+- [x] Tests structurels + `npm run check:css` en CI après le build
+
+Suite validée : gel des mini-jeux (étape 7 reportée par Julien), puis correction de la doc de déploiement.
+
+---
+
 # Tâche en cours — Étape 7 : mini-jeux
 
 État : ✅ livrée (en attente de merge) · 🟡 · Branche : `vibe/etape-7-jeux` · Base : `main` (`4903192`, étapes 5+6 mergées via PR #14/#15)
