@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AppNav } from "@/components/app-nav";
 import { ChangePasswordForm } from "@/components/change-password-form";
 import { LanguageForm } from "@/components/profile/language-form";
-import { SignOutButton } from "@/components/sign-out-button";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/lib/locale";
+import { authorize } from "@/server/auth/authz";
 import { requireUser } from "@/server/guards";
 import { getDb } from "@/server/db";
 import { getUserGameStats } from "@/server/games/queries";
@@ -22,14 +23,13 @@ export default async function ProfilePage({ params }: { params: Promise<{ lang: 
   const user = await requireUser();
   const dict = await getDictionary(lang);
   const p = dict.profile;
+  const isAdmin = authorize(user, { role: "admin" }).ok;
   const gameStats = await getUserGameStats(getDb(), user.id, lang);
   const card = "border-2 border-(--ink) rounded-(--r) bg-(--card) p-4 shadow-[4px_4px_0_var(--shadow-c)]";
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-[24px]">{p.title}</h1>
-        <SignOutButton labels={dict.auth.signOut} lang={lang} />
-      </div>
+    <main className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col gap-6 p-6">
+      <AppNav dict={dict} lang={lang} isAdmin={isAdmin} />
+      <h1 className="text-[24px]">{p.title}</h1>
 
       <section className={`${card} flex flex-col gap-2`}>
         <h2 className="text-[18px]">{p.account.title}</h2>
@@ -92,6 +92,6 @@ export default async function ProfilePage({ params }: { params: Promise<{ lang: 
           </table>
         )}
       </section>
-    </div>
+    </main>
   );
 }

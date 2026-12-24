@@ -108,12 +108,23 @@
         "confirmDelete": "Delete permanently? Retype the email:",
         "banReason": "Ban reason",
         "banDuration": "Duration",
+        "saveRole": "Save role",
+        "access": "Access",
+        "banTitle": "Ban",
+        "danger": "Danger zone",
+        "confirmBan": "Ban this account?",
+        "confirmBanAction": "Confirm ban",
+        "cancel": "Cancel",
+        "done": "Done.",
+        "linkLabel": "New invitation link (valid 48 h, single use):",
+        "copy": "Copy",
+        "copied": "Copied!",
         "durations": {
+          "0": "Permanent",
           "3600": "1 hour",
           "86400": "1 day",
           "604800": "7 days",
-          "2592000": "30 days",
-          "0": "Permanent"
+          "2592000": "30 days"
         },
         "errors": {
           "selfAction": "Action on your own account is forbidden.",
@@ -121,7 +132,8 @@
           "forbidden": "Forbidden.",
           "notFound": "User not found.",
           "rateLimited": "Too many requests, try again later.",
-          "network": "Network error."
+          "network": "Network error.",
+          "failed": "The action failed."
         }
       }
     },

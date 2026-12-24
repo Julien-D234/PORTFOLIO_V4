@@ -8,6 +8,8 @@ Branche : `vibe/fix-styles` · validé par Julien (« go styles »), PR à ouvri
 - [x] Page d'invitation : avertissement si une session est déjà ouverte
 - [x] 404 maison traduite (celle de Next violait la CSP)
 - [x] Build standalone allégé (sources et docs n'y sont plus copiées)
+- [x] Navigation partagée admin + profil (`AppNav`), page active, version réduite pour un utilisateur simple
+- [x] Actions utilisateur en 4 blocs : rôle à enregistrer, bannissement confirmé, zone de danger ; lien d'invitation régénéré affiché ; retour à la liste après suppression ; erreurs Better Auth traduites
 - [x] Tests structurels + `npm run check:css` en CI après le build
 
 Suite validée : gel des mini-jeux (étape 7 reportée par Julien), puis correction de la doc de déploiement.

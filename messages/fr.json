@@ -108,12 +108,23 @@
         "confirmDelete": "Supprimer définitivement ? Retapez l'e-mail :",
         "banReason": "Motif du bannissement",
         "banDuration": "Durée",
+        "saveRole": "Enregistrer le rôle",
+        "access": "Accès",
+        "banTitle": "Bannissement",
+        "danger": "Zone de danger",
+        "confirmBan": "Bannir ce compte ?",
+        "confirmBanAction": "Confirmer le bannissement",
+        "cancel": "Annuler",
+        "done": "Action effectuée.",
+        "linkLabel": "Nouveau lien d'invitation (valable 48 h, usage unique) :",
+        "copy": "Copier",
+        "copied": "Copié !",
         "durations": {
+          "0": "Définitif",
           "3600": "1 heure",
           "86400": "1 jour",
           "604800": "7 jours",
-          "2592000": "30 jours",
-          "0": "Définitif"
+          "2592000": "30 jours"
         },
         "errors": {
           "selfAction": "Action sur votre propre compte interdite.",
@@ -121,7 +132,8 @@
           "forbidden": "Action interdite.",
           "notFound": "Utilisateur introuvable.",
           "rateLimited": "Trop de requêtes, réessayez plus tard.",
-          "network": "Erreur réseau."
+          "network": "Erreur réseau.",
+          "failed": "L'action a échoué."
         }
       }
     },

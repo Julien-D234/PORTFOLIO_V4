@@ -25,8 +25,12 @@ describe("styles compatibles avec la CSP", () => {
 });
 
 describe("déconnexion", () => {
-  it.each(["src/app/[lang]/admin/layout.tsx", "src/app/[lang]/profile/page.tsx"])("%s affiche SignOutButton", (f) => {
-    expect(read(f)).toContain("<SignOutButton");
+  it.each(["src/app/[lang]/admin/layout.tsx", "src/app/[lang]/profile/page.tsx"])("%s affiche la navigation", (f) => {
+    expect(read(f)).toContain("<AppNav");
+  });
+
+  it("la navigation contient le bouton de déconnexion", () => {
+    expect(read("src/components/app-nav.tsx")).toContain("<SignOutButton");
   });
 
   it("envoie un corps JSON (sinon Better Auth répond 415)", () => {
