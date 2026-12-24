@@ -11,7 +11,7 @@ export default async function AdminNewGamePage({ params }: { params: Promise<{ l
   const dict = await getDictionary(lang);
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.games.editor.titleNew}</h1>
+      <h1 className="text-[18px]">{dict.admin.games.editor.titleNew}</h1>
       <GameEditor lang={lang} labels={dict.admin.games.editor} listPath={`/${lang}/admin/games`} />
     </div>
   );

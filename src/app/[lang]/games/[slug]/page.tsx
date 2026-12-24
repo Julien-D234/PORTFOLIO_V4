@@ -34,11 +34,11 @@ export default async function GamePage({ params }: { params: Promise<{ lang: str
   const started = await startSession(db, game.id, user.id);
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-4 p-6">
-      <Link href={`/${lang}/games`} className="text-13px" style={{ color: "var(--acc)" }}>
+      <Link href={`/${lang}/games`} className="text-[13px] text-(--acc)">
         ← {dict.games.back}
       </Link>
-      <h1 className="text-24px">{title}</h1>
-      <p className="text-13px" style={{ color: "var(--mut)" }}>
+      <h1 className="text-[24px]">{title}</h1>
+      <p className="text-[13px] text-(--mut)">
         {dict.games.hint}
       </p>
       <GameLauncher kind={game.kind} url={game.url} module={game.module} token={started.token} labels={dict.games} />

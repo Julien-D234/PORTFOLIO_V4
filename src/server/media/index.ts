@@ -18,7 +18,7 @@ export const MIN_DIMENSION = 100;
 export type MediaDb = NodePgDatabase<typeof schema> | PgliteDatabase<typeof schema>;
 
 export function mediaDir(): string {
-  return path.resolve(process.env.MEDIA_DIR?.trim() || ".media");
+  return path.resolve(/*turbopackIgnore: true*/ process.env.MEDIA_DIR?.trim() || ".media");
 }
 
 export function mediaIdOk(id: string): boolean {

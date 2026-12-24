@@ -14,16 +14,16 @@ export default async function AdminDashboardPage({ params }: { params: Promise<{
   const lastAudit = await listAudit({ perPage: 5 });
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.dashboard.title}</h1>
+      <h1 className="text-[18px]">{dict.admin.dashboard.title}</h1>
       <p>
         {dict.admin.dashboard.usersCount} : <strong>{users}</strong>
       </p>
       <p>
-        <Link href={`/${lang}/admin/audit`} style={{ color: "var(--acc)" }}>
+        <Link href={`/${lang}/admin/audit`} className="text-(--acc)">
           {dict.admin.dashboard.auditLink}
         </Link>
       </p>
-      <ul className="text-13px" style={{ color: "var(--mut)" }}>
+      <ul className="text-[13px] text-(--mut)">
         {lastAudit.rows.map((r) => (
           <li key={r.id}>
             {r.createdAt.toISOString()} — {r.action} — {r.targetId ?? "—"}

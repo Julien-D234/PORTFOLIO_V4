@@ -30,13 +30,13 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 p-6 pb-24">
-      <Link href={`/${lang}/projects`} className="text-13px" style={{ color: "var(--acc)" }}>
+      <Link href={`/${lang}/projects`} className="text-[13px] text-(--acc)">
         ← {dict.projects.backToList}
       </Link>
-      <h1 className="text-30px leading-tight" style={{ textWrap: "balance" }}>
+      <h1 className="text-[30px] leading-tight text-balance">
         {project.title}
       </h1>
-      <div className="flex flex-wrap items-center gap-2 text-13px" style={{ color: "var(--mut)" }}>
+      <div className="flex flex-wrap items-center gap-2 text-[13px] text-(--mut)">
         {project.publishedAt ? (
           <time dateTime={project.publishedAt.toISOString()}>
             {dict.projects.publishedOn} {project.publishedAt.toISOString().slice(0, 10)}
@@ -60,10 +60,10 @@ export default async function ProjectDetailPage({
           </a>
         ) : null}
       </div>
-      <p className="whitespace-pre-wrap text-15px">{project.description}</p>
+      <p className="whitespace-pre-wrap text-[15px]">{project.description}</p>
       {project.gallery.length > 0 ? (
         <>
-          <h2 className="text-18px">{dict.projects.gallery}</h2>
+          <h2 className="text-[18px]">{dict.projects.gallery}</h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {project.gallery.map((g) => (
               <figure key={g.id} className="m-0">
@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({
                   <img src={g.url} alt={g.alt ?? ""} loading="lazy" />
                 </div>
                 {g.caption ? (
-                  <figcaption className="pt-1 text-12px" style={{ color: "var(--mut)" }}>
+                  <figcaption className="pt-1 text-[12px] text-(--mut)">
                     {g.caption}
                   </figcaption>
                 ) : null}

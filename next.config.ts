@@ -13,6 +13,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  turbopack: {
+    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"] } },
+  },
   serverExternalPackages: ["@node-rs/argon2", "pg"],
   async headers() {
     return [

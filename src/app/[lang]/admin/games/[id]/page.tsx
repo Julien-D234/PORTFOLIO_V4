@@ -37,7 +37,7 @@ export default async function AdminGamePage({
   };
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.games.editor.titleEdit}</h1>
+      <h1 className="text-[18px]">{dict.admin.games.editor.titleEdit}</h1>
       <GameEditor lang={lang} labels={dict.admin.games.editor} listPath={`/${lang}/admin/games`} initial={initial} />
     </div>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Messages } from "@/i18n/dictionaries";
 import type { PublicProjectSummary } from "@/server/projects/public";
 
@@ -19,6 +19,7 @@ export function ProjectsDeck({
   const [index, setIndex] = useState(0);
   const indexRef = useRef(0);
   const animating = useRef(false);
+  const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useSyncExternalStore(
     (cb) => {
       const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -43,6 +44,11 @@ export function ProjectsDeck({
     },
     [projects.length, reduced],
   );
+
+  // CSSOM plutôt qu’un style inline : compatible avec la CSP à nonce
+  useLayoutEffect(() => {
+    trackRef.current?.style.setProperty("transform", `translateY(-${index * 100}dvh)`);
+  }, [index]);
 
   useEffect(() => {
     let acc = 0;
@@ -100,14 +106,14 @@ export function ProjectsDeck({
   if (projects.length === 0) {
     return (
       <div className="flex min-h-dvh items-center justify-center p-6">
-        <p style={{ color: "var(--mut)" }}>{labels.empty}</p>
+        <p className="text-(--mut)">{labels.empty}</p>
       </div>
     );
   }
 
   return (
     <section className="deck" aria-label={labels.title}>
-      <div className="deck-track" style={{ transform: `translateY(-${index * 100}dvh)` }}>
+      <div ref={trackRef} className="deck-track">
         {projects.map((p) => (
           <article key={p.id} className="deck-slide">
             {p.cover ? (
@@ -146,7 +152,7 @@ export function ProjectsDeck({
           />
         ))}
       </div>
-      <div className="deck-hint" style={{ opacity: index === 0 ? 1 : 0 }}>
+      <div className={`deck-hint ${index === 0 ? "opacity-100" : "opacity-0"}`}>
         {labels.scrollHint} ↓
       </div>
     </section>

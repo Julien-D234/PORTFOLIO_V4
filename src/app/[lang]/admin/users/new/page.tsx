@@ -11,7 +11,7 @@ export default async function AdminNewUserPage({ params }: { params: Promise<{ l
   const dict = await getDictionary(lang);
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.users.new.title}</h1>
+      <h1 className="text-[18px]">{dict.admin.users.new.title}</h1>
       <NewUserForm labels={dict.admin.users.new} lang={lang} />
     </div>
   );

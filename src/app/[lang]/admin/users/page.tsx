@@ -27,11 +27,10 @@ export default async function AdminUsersPage({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-18px">{u.title}</h1>
+        <h1 className="text-[18px]">{u.title}</h1>
         <Link
           href={`/${lang}/admin/users/new`}
-          className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-1 text-15px"
-          style={{ color: "var(--on-acc)" }}
+          className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-1 text-[15px] text-(--on-acc)"
         >
           + {u.new.title}
         </Link>
@@ -41,16 +40,16 @@ export default async function AdminUsersPage({
           name="q"
           defaultValue={search}
           placeholder={u.search}
-          className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-15px"
+          className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-[15px]"
         />
         <button
           type="submit"
-          className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-15px shadow-[4px_4px_0_var(--shadow-c)]"
+          className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-[15px] shadow-[4px_4px_0_var(--shadow-c)]"
         >
           {u.search}
         </button>
       </form>
-      <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-13px shadow-[4px_4px_0_var(--shadow-c)]">
+      <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-[13px] shadow-[4px_4px_0_var(--shadow-c)]">
         <thead>
           <tr className="text-left">
             <th className="p-2">{u.email}</th>
@@ -73,7 +72,7 @@ export default async function AdminUsersPage({
               <td className="p-2">{statusOf(r)}</td>
               <td className="p-2">{r.createdAt.toISOString().slice(0, 10)}</td>
               <td className="p-2">
-                <Link href={`/${lang}/admin/users/${r.id}`} style={{ color: "var(--acc)" }}>
+                <Link href={`/${lang}/admin/users/${r.id}`} className="text-(--acc)">
                   {u.edit}
                 </Link>
               </td>
@@ -81,7 +80,7 @@ export default async function AdminUsersPage({
           ))}
         </tbody>
       </table>
-      <div className="flex items-center gap-2 text-13px">
+      <div className="flex items-center gap-2 text-[13px]">
         {page > 1 ? (
           <Link href={`/${lang}/admin/users?q=${encodeURIComponent(search)}&page=${page - 1}`}>{u.prev}</Link>
         ) : null}

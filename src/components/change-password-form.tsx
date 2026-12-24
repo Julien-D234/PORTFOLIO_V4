@@ -65,38 +65,37 @@ export function ChangePasswordForm({
     setLoading(false);
   }
 
-  const field = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-15px";
+  const field = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-[15px]";
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-sm flex-col gap-4 border-2 border-(--ink) rounded-(--r) bg-(--card) p-6 shadow-[4px_4px_0_var(--shadow-c)]">
-      <h1 className="text-18px">{labels.title}</h1>
-      <label className="flex flex-col gap-1 text-13px">
+      <h1 className="text-[18px]">{labels.title}</h1>
+      <label className="flex flex-col gap-1 text-[13px]">
         {labels.current}
         <input name="current" type="password" autoComplete="current-password" required className={field} />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {labels.new}
         <input name="new" type="password" autoComplete="new-password" required className={field} />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {labels.confirm}
         <input name="confirm" type="password" autoComplete="new-password" required className={field} />
       </label>
       {error ? (
-        <p role="alert" className="text-13px" style={{ color: "var(--bad)" }}>
+        <p role="alert" className="text-[13px] text-(--bad)">
           {error}
         </p>
       ) : null}
       {success ? (
-        <p role="status" className="text-13px" style={{ color: "var(--ok)" }}>
+        <p role="status" className="text-[13px] text-(--ok)">
           {labels.success}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={loading}
-        className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-2 text-15px disabled:opacity-60"
-        style={{ color: "var(--on-acc)" }}
+        className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-2 text-[15px] disabled:opacity-60 text-(--on-acc)"
       >
         {loading ? labels.submitting : labels.submit}
       </button>

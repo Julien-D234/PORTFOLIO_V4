@@ -49,7 +49,7 @@ export default async function AdminProjectPage({
   }
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.projects.editor.titleEdit}</h1>
+      <h1 className="text-[18px]">{dict.admin.projects.editor.titleEdit}</h1>
       <ProjectEditor
         lang={lang}
         labels={dict.admin.projects.editor}
