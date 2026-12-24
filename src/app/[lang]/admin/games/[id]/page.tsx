@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { GameEditor, type GameEditorInitial } from "@/components/admin/game-editor";
 import { getDictionary } from "@/i18n/dictionaries";
+import { GAMES_ENABLED } from "@/lib/features";
 import { isLocale } from "@/lib/locale";
 import { getDb } from "@/server/db";
 import { requireAdmin } from "@/server/guards";
@@ -14,6 +15,7 @@ export default async function AdminGamePage({
   const { lang, id } = await params;
   if (!isLocale(lang)) notFound();
   await requireAdmin();
+  if (!GAMES_ENABLED) notFound();
   const dict = await getDictionary(lang);
   const game = await getGameAdmin(getDb(), id);
   if (!game) notFound();

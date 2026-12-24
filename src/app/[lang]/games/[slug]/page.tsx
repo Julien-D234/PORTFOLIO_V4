@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GameLauncher } from "@/components/games/launcher";
 import { getDictionary } from "@/i18n/dictionaries";
+import { GAMES_ENABLED } from "@/lib/features";
 import { isLocale } from "@/lib/locale";
 import { getDb } from "@/server/db";
 import { requireUser } from "@/server/guards";
@@ -16,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string; slug: string }>;
 }): Promise<Metadata> {
   const { lang, slug } = await params;
-  if (!isLocale(lang)) return {};
+  if (!GAMES_ENABLED || !isLocale(lang)) return {};
   const game = await getPublishedGame(getDb(), slug);
   if (!game) return {};
   return { title: pickLocaleText(game.title, lang) ?? game.slug };
@@ -24,7 +25,7 @@ export async function generateMetadata({
 
 export default async function GamePage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { lang, slug } = await params;
-  if (!isLocale(lang)) notFound();
+  if (!GAMES_ENABLED || !isLocale(lang)) notFound();
   const user = await requireUser();
   const dict = await getDictionary(lang);
   const db = getDb();

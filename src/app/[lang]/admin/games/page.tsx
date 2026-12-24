@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
+import { GAMES_ENABLED } from "@/lib/features";
 import { isLocale } from "@/lib/locale";
 import { getDb } from "@/server/db";
 import { requireAdmin } from "@/server/guards";
@@ -10,6 +11,7 @@ export default async function AdminGamesPage({ params }: { params: Promise<{ lan
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   await requireAdmin();
+  if (!GAMES_ENABLED) notFound();
   const dict = await getDictionary(lang);
   const l = dict.admin.games.list;
   const games = await listGamesAdmin(getDb());

@@ -1,6 +1,7 @@
 import { NavLinks, type NavItem } from "@/components/nav-links";
 import { SignOutButton } from "@/components/sign-out-button";
 import type { Messages } from "@/i18n/dictionaries";
+import { GAMES_ENABLED } from "@/lib/features";
 
 // Composant serveur : les liens admin ne sont transmis au navigateur que pour un admin.
 // Simple affichage, la protection reste assurée par requireAdmin sur chaque page.
@@ -11,7 +12,7 @@ export function AppNav({ dict, lang, isAdmin }: { dict: Messages; lang: string; 
         { href: `/${lang}/admin`, label: nav.dashboard, exact: true },
         { href: `/${lang}/admin/users`, label: nav.users },
         { href: `/${lang}/admin/projects`, label: nav.projects },
-        { href: `/${lang}/admin/games`, label: nav.games },
+        ...(GAMES_ENABLED ? [{ href: `/${lang}/admin/games`, label: nav.games }] : []),
         { href: `/${lang}/admin/audit`, label: nav.audit },
         { href: `/${lang}/profile`, label: nav.profile },
       ]

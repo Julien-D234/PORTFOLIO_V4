@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
+import { GAMES_ENABLED } from "@/lib/features";
 import { isLocale } from "@/lib/locale";
 import { getDb } from "@/server/db";
 import { listPublishedGames } from "@/server/games/queries";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  if (!isLocale(lang)) return {};
+  if (!GAMES_ENABLED || !isLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return { title: dict.games.title, description: dict.games.subtitle };
 }
 
 export default async function GamesPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  if (!isLocale(lang)) notFound();
+  if (!GAMES_ENABLED || !isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
   const games = await listPublishedGames(getDb(), lang);
   return (

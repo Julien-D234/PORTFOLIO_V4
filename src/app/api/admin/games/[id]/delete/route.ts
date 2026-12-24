@@ -1,3 +1,4 @@
+import { GAMES_ENABLED } from "@/lib/features";
 import { deleteGameSchema } from "@/lib/game-schema";
 import { adminPost, json } from "@/server/admin/api";
 import { getDb } from "@/server/db";
@@ -7,6 +8,7 @@ import { deleteGame } from "@/server/games/mutations";
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { user, body } = await adminPost(request, { rateLimitKey: "admin:game-delete", limit: 10 });
+    if (!GAMES_ENABLED) throw new HttpError(404, "NOT_FOUND");
     const { id } = await params;
     const parsed = deleteGameSchema.safeParse(body);
     if (!parsed.success) throw new HttpError(400, "INVALID_INPUT");

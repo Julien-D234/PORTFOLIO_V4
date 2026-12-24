@@ -1,6 +1,6 @@
 # ROADMAP — PORTFOLIO_V4
 
-Dernière mise à jour : étape 7 (mini-jeux) en cours — étapes 5+6 mergées via PR #14/#15. Tâche en cours et avancement détaillé : `roadmap_current.md`.
+Dernière mise à jour : étape 7 (mini-jeux) reportée et gelée. Tâche en cours et avancement détaillé : `roadmap_current.md`.
 
 ## Vue d'ensemble
 
@@ -12,7 +12,7 @@ Dernière mise à jour : étape 7 (mini-jeux) en cours — étapes 5+6 mergées 
 | 4 | Administration des comptes (liste, détail, actions, invitations, audit, page welcome) | ✅ fait (mergé via PR #13) | 100 % |
 | 5 | Projets (public immersif + détail + admin + upload médias) + charte V2 appliquée | 🟡 en cours | voir `roadmap_current.md` |
 | 6 | Profil utilisateur (mot de passe, langue ; stats par jeu rattachées plus tard à l'étape 7) | 🟡 en cours | voir `roadmap_current.md` |
-| 7 | Mini-jeux (sélection + API de remontée de stats) — **jeux ajoutés au fil du temps** via la table `game` (alimentée dynamiquement, aucun jeu en dur dans le code) | 🟡 en cours | voir `roadmap_current.md` |
+| 7 | Mini-jeux (sélection + API de remontée de stats) — **jeux ajoutés au fil du temps** via la table `game` (alimentée dynamiquement, aucun jeu en dur dans le code) | ⏸️ reportée par Julien | code conservé, désactivé (`GAMES_ENABLED`) |
 | 8 | Production : VPS Debian 12 (provisionnement, durcissement, déploiement, tâches serveur) | ⬜ à faire | VPS à provisionner |
 
 ## Tâches transverses / différées
@@ -24,6 +24,17 @@ Dernière mise à jour : étape 7 (mini-jeux) en cours — étapes 5+6 mergées 
 | Accueil : design/contenu + navigation globale | ⬜ avec étape 5+ | Accueil volontairement vide pour l'instant |
 | Envoi des invitations par e-mail (SMTP) | ⬜ plus tard | Liens transmis manuellement par l'admin en attendant |
 | Filtre public par tags, point d'intérêt réglable des images | ⬜ idées V2+ | — |
+
+## Reprise des mini-jeux (étape 7, reportée)
+
+Le code, les tables et la migration `0003` sont conservés ; `GAMES_ENABLED` (`src/lib/features.ts`) est à `false` :
+pages et API en 404, lien admin et stats du profil masqués. À traiter **avant** de réactiver :
+
+- **Iframes** : `sandbox="allow-scripts"` donne une origine opaque, donc le `postMessage` ciblé n'arrive pas et le CORS
+  refuse les appels du jeu. Choix à faire : `allow-same-origin` avec une autre origine imposée, ou accepter `Origin: null`.
+- `start` accepte un jeu non publié si la clé API est valide.
+- Chaque visite crée une `game_session`, jamais purgée.
+- Adapter `tests/games-freeze.test.ts` et tester un vrai jeu dans un navigateur.
 
 ## Décisions actées (ne pas rouvrir sans accord de Julien)
 

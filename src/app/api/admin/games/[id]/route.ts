@@ -1,3 +1,4 @@
+import { GAMES_ENABLED } from "@/lib/features";
 import { gameInputSchema } from "@/lib/game-schema";
 import { z } from "zod";
 import { adminPost, json } from "@/server/admin/api";
@@ -13,6 +14,7 @@ const updateSchema = z.object({
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { user, body } = await adminPost(request, { rateLimitKey: "admin:game-update", limit: 60 });
+    if (!GAMES_ENABLED) throw new HttpError(404, "NOT_FOUND");
     const { id } = await params;
     const parsed = updateSchema.safeParse(body);
     if (!parsed.success) throw new HttpError(400, "INVALID_INPUT");

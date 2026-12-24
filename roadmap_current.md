@@ -1,3 +1,14 @@
+# Gel des mini-jeux
+
+Branche : `vibe/gel-mini-jeux` (basée sur `vibe/fix-styles`, à merger après elle) · validé par Julien.
+
+- [x] Interrupteur `GAMES_ENABLED = false` : pages, API v1 (OPTIONS compris) et API admin des jeux en 404
+- [x] Lien « Jeux » et stats du profil masqués ; code, tables et migration `0003` conservés
+- [x] Test structurel : chaque point d'entrée passe par l'interrupteur avant la base, après l'authentification côté admin
+- [x] Points à régler avant la reprise notés dans `ROADMAP.md`
+
+---
+
 # Correctif en cours — styles et déconnexion
 
 Branche : `vibe/fix-styles` · validé par Julien (« go styles »), PR à ouvrir.
@@ -12,11 +23,11 @@ Branche : `vibe/fix-styles` · validé par Julien (« go styles »), PR à ouvri
 - [x] Actions utilisateur en 4 blocs : rôle à enregistrer, bannissement confirmé, zone de danger ; lien d'invitation régénéré affiché ; retour à la liste après suppression ; erreurs Better Auth traduites
 - [x] Tests structurels + `npm run check:css` en CI après le build
 
-Suite validée : gel des mini-jeux (étape 7 reportée par Julien), puis correction de la doc de déploiement.
+Suite : correction de la doc de déploiement (plan à valider).
 
 ---
 
-# Tâche en cours — Étape 7 : mini-jeux
+# Étape 7 : mini-jeux — ⏸️ reportée par Julien, code gelé (historique)
 
 État : ✅ livrée (en attente de merge) · 🟡 · Branche : `vibe/etape-7-jeux` · Base : `main` (`4903192`, étapes 5+6 mergées via PR #14/#15)
 
