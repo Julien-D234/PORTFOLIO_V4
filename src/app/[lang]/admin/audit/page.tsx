@@ -23,8 +23,8 @@ export default async function AdminAuditPage({
   const a = dict.admin.audit;
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{a.title}</h1>
-      <form method="get" className="flex gap-2 text-13px">
+      <h1 className="text-[18px]">{a.title}</h1>
+      <form method="get" className="flex gap-2 text-[13px]">
         <select name="action" defaultValue={action ?? ""} className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1">
           <option value="">{a.all}</option>
           {actions.map((act) => (
@@ -44,9 +44,9 @@ export default async function AdminAuditPage({
         </button>
       </form>
       {data.rows.length === 0 ? (
-        <p className="text-13px">{a.empty}</p>
+        <p className="text-[13px]">{a.empty}</p>
       ) : (
-        <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-13px shadow-[4px_4px_0_var(--shadow-c)]">
+        <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-[13px] shadow-[4px_4px_0_var(--shadow-c)]">
           <thead>
             <tr className="text-left">
               <th className="p-2">{a.date}</th>

@@ -13,7 +13,7 @@ function tokenFromHash(): string | null {
   return match?.[1] ?? null;
 }
 
-export function WelcomeForm({ labels, lang }: { labels: Labels; lang: string }) {
+export function WelcomeForm({ labels, lang, currentEmail }: { labels: Labels; lang: string; currentEmail: string | null }) {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -59,29 +59,33 @@ export function WelcomeForm({ labels, lang }: { labels: Labels; lang: string }) 
     setLoading(false);
   }
 
-  const field = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-15px";
+  const field = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-[15px]";
 
   return (
     <form onSubmit={onSubmit} className="flex w-full max-w-sm flex-col gap-4 border-2 border-(--ink) rounded-(--r) bg-(--card) p-6 shadow-[4px_4px_0_var(--shadow-c)]">
-      <h1 className="text-18px">{labels.title}</h1>
-      <label className="flex flex-col gap-1 text-13px">
+      <h1 className="text-[18px]">{labels.title}</h1>
+      {currentEmail ? (
+        <p role="status" className="text-[13px] break-words text-(--warn)">
+          {labels.sessionReplaced} <strong>{currentEmail}</strong>
+        </p>
+      ) : null}
+      <label className="flex flex-col gap-1 text-[13px]">
         {labels.password}
         <input name="password" type="password" autoComplete="new-password" required className={field} />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {labels.confirm}
         <input name="confirm" type="password" autoComplete="new-password" required className={field} />
       </label>
       {error ? (
-        <p role="alert" className="text-13px" style={{ color: "var(--bad)" }}>
+        <p role="alert" className="text-[13px] text-(--bad)">
           {error}
         </p>
       ) : null}
       <button
         type="submit"
         disabled={loading}
-        className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-2 text-15px disabled:opacity-60"
-        style={{ color: "var(--on-acc)" }}
+        className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-2 text-[15px] disabled:opacity-60 text-(--on-acc)"
       >
         {loading ? labels.submitting : labels.submit}
       </button>

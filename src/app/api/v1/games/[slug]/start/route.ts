@@ -1,3 +1,4 @@
+import { GAMES_ENABLED } from "@/lib/features";
 import { startSchema } from "@/lib/game-schema";
 import { getDb } from "@/server/db";
 import { clientIp, errorResponse, HttpError, json, readJson } from "@/server/http";
@@ -8,6 +9,7 @@ import { allowRequest } from "@/server/rate-limit";
 
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   try {
+    if (!GAMES_ENABLED) throw new HttpError(404, "NOT_FOUND");
     const { slug } = await params;
     const key = request.headers.get("x-api-key");
     if (!key) throw new HttpError(401, "MISSING_API_KEY");
@@ -31,6 +33,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ slu
 }
 
 export async function OPTIONS(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+  if (!GAMES_ENABLED) return new Response(null, { status: 404 });
   const { slug } = await params;
   const game = await getGameBySlug(getDb(), slug);
   const origin = game?.status === "published" ? gameOrigin(game.url) : null;

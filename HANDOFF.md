@@ -1,10 +1,10 @@
 # HANDOFF — PORTFOLIO_V4
 
 Projet reconstruit de zéro dans `Julien-D234/PORTFOLIO_V4` (l'ancien `PORTFOLIO_V3` reste en référence).
-Branche de travail : `vibe/rebuild-v4-ad0ea2`, livraison par PR vers `main` : **PR draft [#10](https://github.com/Julien-D234/PORTFOLIO_V4/pull/10)** (étape 1).
 
-État : **étape 1 (socle) mergée** (PR #10, `main` = `aa5115c`) ; **étape 2 (auth + rôles) en cours** sur
-`vibe/etape-2-auth` — voir `ROADMAP.md` et `roadmap_current.md`.
+État : étapes 1 à 6 livrées, étape 7 (mini-jeux) **reportée par Julien** et gelée (`GAMES_ENABLED`), étape 8 (production)
+préparée mais pas exécutée. Une seule PR à merger : `vibe/deploiement`, qui contient
+`vibe/fix-styles` et `vibe/gel-mini-jeux`, et remplace `vibe/etape-8-prod` (PR #17). Suite : `DEPLOIEMENT.md`, étape par étape avec Julien.
 
 ## Décisions actées
 
@@ -13,7 +13,7 @@ Branche de travail : `vibe/rebuild-v4-ad0ea2`, livraison par PR vers `main` : **
 - Stack : Next.js 16.4 (`src/proxy.ts`) + TS strict + Tailwind 4 + PostgreSQL 17/Drizzle + Better Auth 1.7 (Argon2id)
   + Zod 4 + Vitest/PGlite + i18n maison + Docker/Caddy.
 - Architecture briques remplaçables (ports/adapters — voir `AGENTS.md`).
-- Production : VPS **Debian 12 à provisionner** (étape 8) ; SSH clé seule, UFW 22/80/443 tcp+udp, pas de fail2ban,
+- Production : VPS **Debian 12 existant**, partagé avec un serveur de jeu (étape 8) ; SSH clé seule, UFW 22/80/443 tcp+udp, pas de fail2ban,
   Docker repo officiel, `unattended-upgrades`, build sur le VPS, migrations au démarrage.
 - **Pas de sauvegarde pour l'instant** (tâche ROADMAP différée ; risque noté dans `SECURITY.md`).
 
@@ -40,3 +40,5 @@ npm run db:migrate
 - `curl` est bloqué dans l'environnement de l'agent → smoke via `node --input-type=module` + `fetch` sur `127.0.0.1`.
 - Push via `git push` (les permissions de l'app GitHub `MistralAI` ont été passées en Contents: Read and write sur
   PORTFOLIO_V4 : https://github.com/apps/mistralai → Configure).
+- Poste de Julien : Windows, PowerShell 5.1, sans Docker ni `gh`. PowerShell retire le `--` de `npm run x -- --option`.
+- Ne pas builder pendant que `.next/standalone/server.js` tourne (fichiers verrouillés sous Windows).

@@ -11,7 +11,7 @@ export default async function AdminNewProjectPage({ params }: { params: Promise<
   const dict = await getDictionary(lang);
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">{dict.admin.projects.editor.titleNew}</h1>
+      <h1 className="text-[18px]">{dict.admin.projects.editor.titleNew}</h1>
       <ProjectEditor lang={lang} labels={dict.admin.projects.editor} listPath={`/${lang}/admin/projects`} />
     </div>
   );

@@ -1,4 +1,48 @@
-# Tâche en cours — Étape 7 : mini-jeux
+# Étape 8 : production
+
+Branche : `vibe/deploiement` (basée sur `vibe/gel-mini-jeux`, remplace `vibe/etape-8-prod`) · plan validé par Julien.
+
+- [x] Redémarrage automatique, rotation des logs, limites mémoire (le VPS héberge aussi un serveur de jeu)
+- [x] `.env` généré sur le VPS (`scripts/init-env.sh`), port 3000 jamais exposé
+- [x] `/api/health` teste la base (503 si coupée) ; une coupure de Postgres ne fait plus planter l'app
+- [x] HSTS limité au site
+- [x] CI : pile de production complète en HTTPS (`scripts/ci-stack.sh`)
+- [x] `DEPLOIEMENT.md` réécrit : compte admin, mises à jour avec migrations, retour arrière
+- [x] Better Auth 1.7.32 (faille GHSA-q747-mqgr-4gh7, fonction non utilisée ici, mais bloquante en CI)
+- [ ] Merge de la PR unique `vibe/deploiement`, puis exécution sur le VPS étape par étape avec Julien
+
+---
+
+# Gel des mini-jeux
+
+Branche : `vibe/gel-mini-jeux` (basée sur `vibe/fix-styles`, à merger après elle) · validé par Julien.
+
+- [x] Interrupteur `GAMES_ENABLED = false` : pages, API v1 (OPTIONS compris) et API admin des jeux en 404
+- [x] Lien « Jeux » et stats du profil masqués ; code, tables et migration `0003` conservés
+- [x] Test structurel : chaque point d'entrée passe par l'interrupteur avant la base, après l'authentification côté admin
+- [x] Points à régler avant la reprise notés dans `ROADMAP.md`
+
+---
+
+# Correctif en cours — styles et déconnexion
+
+Branche : `vibe/fix-styles` · validé par Julien (« go styles »), PR à ouvrir.
+
+- [x] Tailwind activé (`@tailwindcss/turbopack` dans `next.config.ts`) : aucun utilitaire n'était généré auparavant
+- [x] Tailles `text-13px` → `text-[13px]`, suppression de tous les `style=` inline (bloqués par la CSP)
+- [x] Bouton de déconnexion affiché (admin + profil) et réparé (415 sans corps JSON), erreur visible en cas d'échec
+- [x] Page d'invitation : avertissement si une session est déjà ouverte
+- [x] 404 maison traduite (celle de Next violait la CSP)
+- [x] Build standalone allégé (sources et docs n'y sont plus copiées)
+- [x] Navigation partagée admin + profil (`AppNav`), page active, version réduite pour un utilisateur simple
+- [x] Actions utilisateur en 4 blocs : rôle à enregistrer, bannissement confirmé, zone de danger ; lien d'invitation régénéré affiché ; retour à la liste après suppression ; erreurs Better Auth traduites
+- [x] Tests structurels + `npm run check:css` en CI après le build
+
+Suite : correction de la doc de déploiement (plan à valider).
+
+---
+
+# Étape 7 : mini-jeux — ⏸️ reportée par Julien, code gelé (historique)
 
 État : ✅ livrée (en attente de merge) · 🟡 · Branche : `vibe/etape-7-jeux` · Base : `main` (`4903192`, étapes 5+6 mergées via PR #14/#15)
 

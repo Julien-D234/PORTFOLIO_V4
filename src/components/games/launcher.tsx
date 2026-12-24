@@ -50,7 +50,7 @@ export function GameLauncher({
     const Mod = gameModules[module];
     if (!Mod) {
       return (
-        <p className="text-14px" style={{ color: "var(--bad)" }}>
+        <p className="text-[14px] text-(--bad)">
           {labels.moduleMissing}
         </p>
       );
@@ -62,7 +62,7 @@ export function GameLauncher({
     );
   }
   return (
-    <p className="text-14px" style={{ color: "var(--bad)" }}>
+    <p className="text-[14px] text-(--bad)">
       {labels.moduleMissing}
     </p>
   );

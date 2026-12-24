@@ -183,29 +183,30 @@ export function GameEditor({
     else router.push(listPath);
   }
 
-  const field = "w-full border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-15px";
-  const btn =
-    "border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-14px shadow-[4px_4px_0_var(--shadow-c)] disabled:opacity-60";
+  const field = "w-full border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-[15px]";
+  const btnBase =
+    "border-2 border-(--ink) rounded-(--r) px-3 py-1 text-[14px] shadow-[4px_4px_0_var(--shadow-c)] disabled:opacity-60";
+  const btn = `${btnBase} bg-(--card)`;
   const f = labels.fields;
 
   return (
     <div className="flex flex-col gap-4 pb-24">
       <div>
-        <a href={listPath} style={{ color: "var(--acc)" }} className="text-13px">
+        <a href={listPath} className="text-[13px] text-(--acc)">
           ← {labels.back}
         </a>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.slug}
           <input className={field} maxLength={80} value={form.slug} onChange={(e) => patch({ slug: e.target.value.toLowerCase() })} />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.position}
           <input className={field} type="number" min={0} max={9999} value={form.position} onChange={(e) => patch({ position: Number(e.target.value) || 0 })} />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.kind}
           <select className={field} value={form.kind} onChange={(e) => patch({ kind: e.target.value as "iframe" | "internal" })}>
             <option value="iframe">iframe</option>
@@ -213,50 +214,50 @@ export function GameEditor({
           </select>
         </label>
         {form.kind === "iframe" ? (
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.url}
             <input className={field} type="url" maxLength={300} placeholder="https://…" value={form.url} onChange={(e) => patch({ url: e.target.value })} />
           </label>
         ) : (
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.module}
             <input className={field} maxLength={80} placeholder="snake" value={form.module} onChange={(e) => patch({ module: e.target.value })} />
           </label>
         )}
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.titleFr}
           <input className={field} maxLength={120} value={form.titleFr} onChange={(e) => patch({ titleFr: e.target.value })} />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.titleEn}
           <input className={field} maxLength={120} value={form.titleEn} onChange={(e) => patch({ titleEn: e.target.value })} />
         </label>
-        <label className="flex flex-col gap-1 text-13px sm:col-span-2">
+        <label className="flex flex-col gap-1 text-[13px] sm:col-span-2">
           {f.summaryFr}
           <input className={field} maxLength={300} value={form.summaryFr} onChange={(e) => patch({ summaryFr: e.target.value })} />
         </label>
-        <label className="flex flex-col gap-1 text-13px sm:col-span-2">
+        <label className="flex flex-col gap-1 text-[13px] sm:col-span-2">
           {f.summaryEn}
           <input className={field} maxLength={300} value={form.summaryEn} onChange={(e) => patch({ summaryEn: e.target.value })} />
         </label>
       </div>
 
       <fieldset className="flex flex-col gap-2 border-2 border-(--ink) rounded-(--r) bg-(--card) p-3 shadow-[4px_4px_0_var(--shadow-c)]">
-        <legend className="px-1 text-13px">Limites</legend>
+        <legend className="px-1 text-[13px]">Limites</legend>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.maxScore}
             <input className={field} type="number" min={1} value={form.maxScore} onChange={(e) => patch({ maxScore: e.target.value })} />
           </label>
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.maxSessionSec}
             <input className={field} type="number" min={1} value={form.maxSessionSec} onChange={(e) => patch({ maxSessionSec: e.target.value })} />
           </label>
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.maxPayloadBytes}
             <input className={field} type="number" min={1} value={form.maxPayloadBytes} onChange={(e) => patch({ maxPayloadBytes: e.target.value })} />
           </label>
-          <label className="flex flex-col gap-1 text-13px">
+          <label className="flex flex-col gap-1 text-[13px]">
             {f.maxStatsPerMin}
             <input className={field} type="number" min={1} value={form.maxStatsPerMin} onChange={(e) => patch({ maxStatsPerMin: e.target.value })} />
           </label>
@@ -265,16 +266,16 @@ export function GameEditor({
 
       {gameId ? (
         <fieldset className="flex flex-col gap-2 border-2 border-(--ink) rounded-(--r) bg-(--card) p-3 shadow-[4px_4px_0_var(--shadow-c)]">
-          <legend className="px-1 text-13px">{labels.apikey.title}</legend>
-          <p className="text-13px" style={{ color: "var(--mut)" }}>
+          <legend className="px-1 text-[13px]">{labels.apikey.title}</legend>
+          <p className="text-[13px] text-(--mut)">
             {labels.apikey.hint}
           </p>
           {newApiKey ? (
             <div className="flex flex-col gap-1">
-              <strong className="text-13px" style={{ color: "var(--warn)" }}>
+              <strong className="text-[13px] text-(--warn)">
                 {labels.apikey.regenerated}
               </strong>
-              <code className="break-all rounded-(--r) border-2 border-(--ink) bg-(--bg) p-2 text-12px">{newApiKey}</code>
+              <code className="break-all rounded-(--r) border-2 border-(--ink) bg-(--bg) p-2 text-[12px]">{newApiKey}</code>
             </div>
           ) : null}
           <div>
@@ -286,17 +287,17 @@ export function GameEditor({
       ) : null}
 
       {error ? (
-        <p role="alert" className="text-13px" style={{ color: "var(--bad)" }}>
+        <p role="alert" className="text-[13px] text-(--bad)">
           {error}
         </p>
       ) : null}
 
       {showDelete && gameId ? (
         <div className="flex flex-col gap-2 border-2 border-(--bad) rounded-(--r) bg-(--card) p-3">
-          <label className="flex flex-col gap-1 text-13px">{labels.actions.deleteConfirm}</label>
+          <label className="flex flex-col gap-1 text-[13px]">{labels.actions.deleteConfirm}</label>
           <div className="flex flex-wrap gap-2">
-            <input className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-13px" value={confirmSlug} onChange={(e) => setConfirmSlug(e.target.value)} />
-            <button type="button" className={btn} style={{ background: "var(--bad)", color: "#fff" }} disabled={confirmSlug !== form.slug} onClick={onDelete}>
+            <input className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-[13px]" value={confirmSlug} onChange={(e) => setConfirmSlug(e.target.value)} />
+            <button type="button" className={`${btnBase} bg-(--bad) text-(--on-bad)`} disabled={confirmSlug !== form.slug} onClick={onDelete}>
               {labels.actions.deleteConfirmAction}
             </button>
             <button type="button" className={btn} onClick={() => setShowDelete(false)}>
@@ -308,22 +309,22 @@ export function GameEditor({
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-(--ink) bg-(--card)">
         <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center gap-2 p-3">
-          <button type="button" className={btn} style={{ background: "var(--acc)", color: "var(--on-acc)" }} disabled={saving} onClick={() => onSave(false)}>
+          <button type="button" className={`${btnBase} bg-(--acc) text-(--on-acc)`} disabled={saving} onClick={() => onSave(false)}>
             {saving ? labels.actions.saving : labels.actions.save}
           </button>
-          {saved ? <span className="text-13px" style={{ color: "var(--ok)" }}>{labels.actions.saved}</span> : null}
-          {dirty ? <span className="text-13px" style={{ color: "var(--warn)" }}>{labels.actions.unsaved}</span> : null}
+          {saved ? <span className="text-[13px] text-(--ok)">{labels.actions.saved}</span> : null}
+          {dirty ? <span className="text-[13px] text-(--warn)">{labels.actions.unsaved}</span> : null}
           {gameId ? (
             <>
               <button type="button" className={btn} onClick={onTogglePublish}>
                 {status === "published" ? labels.actions.unpublish : labels.actions.publish}
               </button>
-              <button type="button" className={btn} style={{ color: "var(--bad)" }} onClick={() => setShowDelete((v) => !v)}>
+              <button type="button" className={`${btn} text-(--bad)`} onClick={() => setShowDelete((v) => !v)}>
                 {labels.actions.delete}
               </button>
             </>
           ) : null}
-          <span className="ml-auto text-12px" style={{ color: "var(--mut)" }}>
+          <span className="ml-auto text-[12px] text-(--mut)">
             {status === "published" ? "published" : "draft"}
           </span>
         </div>

@@ -286,17 +286,18 @@ export function ProjectEditor({
     else router.push(listPath);
   }
 
-  const field = "w-full border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-15px";
-  const smallField = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-13px";
-  const btn =
-    "border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-14px shadow-[4px_4px_0_var(--shadow-c)] disabled:opacity-60";
+  const field = "w-full border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-2 text-[15px]";
+  const smallField = "border-2 border-(--ink) rounded-(--r) bg-(--card) px-2 py-1 text-[13px]";
+  const btnBase =
+    "border-2 border-(--ink) rounded-(--r) px-3 py-1 text-[14px] shadow-[4px_4px_0_var(--shadow-c)] disabled:opacity-60";
+  const btn = `${btnBase} bg-(--card)`;
   const t = form.translations[tab];
   const f = labels.fields;
 
   return (
     <div className="flex flex-col gap-4 pb-24">
       <div>
-        <a href={listPath} style={{ color: "var(--acc)" }} className="text-13px">
+        <a href={listPath} className="text-[13px] text-(--acc)">
           ← {labels.back}
         </a>
       </div>
@@ -309,15 +310,14 @@ export function ProjectEditor({
             role="tab"
             aria-selected={tab === locale}
             onClick={() => setTab(locale)}
-            className={btn}
-            style={tab === locale ? { background: "var(--hl)", color: "var(--on-hl)" } : undefined}
+            className={`${btnBase} ${tab === locale ? "bg-(--hl) text-(--on-hl)" : "bg-(--card)"}`}
           >
             {labels.tabs[locale]}
           </button>
         ))}
       </div>
 
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {f.title} ({tab})
         <input
           className={field}
@@ -326,7 +326,7 @@ export function ProjectEditor({
           onChange={(e) => patchTranslation(tab, { title: e.target.value })}
         />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {f.summary} ({tab})
         <input
           className={field}
@@ -335,7 +335,7 @@ export function ProjectEditor({
           onChange={(e) => patchTranslation(tab, { summary: e.target.value })}
         />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {f.description} ({tab})
         <textarea
           className={field}
@@ -345,7 +345,7 @@ export function ProjectEditor({
           onChange={(e) => patchTranslation(tab, { description: e.target.value })}
         />
       </label>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {f.coverAlt} ({tab})
         <input
           className={field}
@@ -356,7 +356,7 @@ export function ProjectEditor({
       </label>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.slug}
           <input
             className={field}
@@ -365,7 +365,7 @@ export function ProjectEditor({
             onChange={(e) => patch({ slug: e.target.value.toLowerCase() })}
           />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.position}
           <input
             className={field}
@@ -376,7 +376,7 @@ export function ProjectEditor({
             onChange={(e) => patch({ position: Number(e.target.value) || 0 })}
           />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.url}
           <input
             className={field}
@@ -387,7 +387,7 @@ export function ProjectEditor({
             onChange={(e) => patch({ url: e.target.value })}
           />
         </label>
-        <label className="flex flex-col gap-1 text-13px">
+        <label className="flex flex-col gap-1 text-[13px]">
           {f.repoUrl}
           <input
             className={field}
@@ -399,7 +399,7 @@ export function ProjectEditor({
           />
         </label>
       </div>
-      <label className="flex flex-col gap-1 text-13px">
+      <label className="flex flex-col gap-1 text-[13px]">
         {f.tags}
         <input
           className={field}
@@ -410,7 +410,7 @@ export function ProjectEditor({
       </label>
 
       <fieldset className="flex flex-col gap-2 border-2 border-(--ink) rounded-(--r) bg-(--card) p-3 shadow-[4px_4px_0_var(--shadow-c)]">
-        <legend className="px-1 text-13px">{f.cover}</legend>
+        <legend className="px-1 text-[13px]">{f.cover}</legend>
         {form.coverThumbUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -439,7 +439,7 @@ export function ProjectEditor({
       </fieldset>
 
       <fieldset className="flex flex-col gap-3 border-2 border-(--ink) rounded-(--r) bg-(--card) p-3 shadow-[4px_4px_0_var(--shadow-c)]">
-        <legend className="px-1 text-13px">{f.gallery}</legend>
+        <legend className="px-1 text-[13px]">{f.gallery}</legend>
         {form.gallery.map((g, i) => (
           <div key={g.mediaId} className="flex flex-col gap-2 border-t border-(--line) pt-2 first:border-t-0 first:pt-0">
             <div className="flex items-center gap-2">
@@ -461,8 +461,7 @@ export function ProjectEditor({
                 </button>
                 <button
                   type="button"
-                  className={smallField}
-                  style={{ color: "var(--bad)" }}
+                  className={`${smallField} text-(--bad)`}
                   onClick={() =>
                     setForm((f2) => ({ ...f2, gallery: f2.gallery.filter((_, j) => j !== i) }))
                   }
@@ -471,7 +470,7 @@ export function ProjectEditor({
                 </button>
               </div>
             </div>
-            <label className="flex flex-col gap-1 text-12px">
+            <label className="flex flex-col gap-1 text-[12px]">
               {f.alt} ({tab})
               <input
                 className={smallField}
@@ -482,7 +481,7 @@ export function ProjectEditor({
                 }
               />
             </label>
-            <label className="flex flex-col gap-1 text-12px">
+            <label className="flex flex-col gap-1 text-[12px]">
               {f.caption} ({tab})
               <input
                 className={smallField}
@@ -510,14 +509,14 @@ export function ProjectEditor({
       </fieldset>
 
       {error ? (
-        <p role="alert" className="text-13px" style={{ color: "var(--bad)" }}>
+        <p role="alert" className="text-[13px] text-(--bad)">
           {error}
         </p>
       ) : null}
 
       {showDelete && projectId ? (
         <div className="flex flex-col gap-2 border-2 border-(--bad) rounded-(--r) bg-(--card) p-3">
-          <label className="flex flex-col gap-1 text-13px">{labels.actions.deleteConfirm}</label>
+          <label className="flex flex-col gap-1 text-[13px]">{labels.actions.deleteConfirm}</label>
           <div className="flex flex-wrap gap-2">
             <input
               className={smallField}
@@ -526,8 +525,7 @@ export function ProjectEditor({
             />
             <button
               type="button"
-              className={btn}
-              style={{ background: "var(--bad)", color: "#fff" }}
+              className={`${btnBase} bg-(--bad) text-(--on-bad)`}
               disabled={confirmSlug !== form.slug}
               onClick={onDelete}
             >
@@ -544,15 +542,14 @@ export function ProjectEditor({
         <div className="mx-auto flex w-full max-w-4xl flex-wrap items-center gap-2 p-3">
           <button
             type="button"
-            className={btn}
-            style={{ background: "var(--acc)", color: "var(--on-acc)" }}
+            className={`${btnBase} bg-(--acc) text-(--on-acc)`}
             disabled={saving}
             onClick={onSave}
           >
             {saving ? labels.actions.saving : labels.actions.save}
           </button>
-          {saved ? <span className="text-13px" style={{ color: "var(--ok)" }}>{labels.actions.saved}</span> : null}
-          {dirty ? <span className="text-13px" style={{ color: "var(--warn)" }}>{labels.actions.unsaved}</span> : null}
+          {saved ? <span className="text-[13px] text-(--ok)">{labels.actions.saved}</span> : null}
+          {dirty ? <span className="text-[13px] text-(--warn)">{labels.actions.unsaved}</span> : null}
           {projectId ? (
             <>
               <button type="button" className={btn} onClick={onTogglePublish}>
@@ -560,15 +557,14 @@ export function ProjectEditor({
               </button>
               <button
                 type="button"
-                className={btn}
-                style={{ color: "var(--bad)" }}
+                className={`${btn} text-(--bad)`}
                 onClick={() => setShowDelete((v) => !v)}
               >
                 {labels.actions.delete}
               </button>
             </>
           ) : null}
-          <span className="ml-auto text-12px" style={{ color: "var(--mut)" }}>
+          <span className="ml-auto text-[12px] text-(--mut)">
             {status === "published" ? labels.status.published : labels.status.draft}
           </span>
         </div>

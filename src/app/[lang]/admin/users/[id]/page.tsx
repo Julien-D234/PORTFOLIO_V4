@@ -19,17 +19,17 @@ export default async function AdminUserDetailPage({
   const d = dict.admin.users.detail;
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-18px">
+      <h1 className="text-[18px]">
         {d.title} — {u.email}
       </h1>
-      <p className="text-13px" style={{ color: "var(--mut)" }}>
+      <p className="text-[13px] text-(--mut)">
         {u.name} · {u.role} · {u.createdAt.toISOString()}
       </p>
-      <h2 className="text-15px">{d.sessions}</h2>
+      <h2 className="text-[15px]">{d.sessions}</h2>
       {u.sessions.length === 0 ? (
-        <p className="text-13px">{d.noSessions}</p>
+        <p className="text-[13px]">{d.noSessions}</p>
       ) : (
-        <ul className="text-13px">
+        <ul className="text-[13px]">
           {u.sessions.map((s) => (
             <li key={s.id}>
               {s.createdAt.toISOString()} — {s.ipAddress ?? "—"} — {s.userAgent ?? "—"}
@@ -37,9 +37,9 @@ export default async function AdminUserDetailPage({
           ))}
         </ul>
       )}
-      <h2 className="text-15px">{d.actions}</h2>
+      <h2 className="text-[15px]">{d.actions}</h2>
       {current.id === u.id ? (
-        <p className="text-13px">{d.self}</p>
+        <p className="text-[13px]">{d.self}</p>
       ) : (
         <UserActions
           labels={dict.admin.users.actions}

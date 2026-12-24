@@ -16,21 +16,20 @@ export default async function AdminProjectsPage({ params }: { params: Promise<{ 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-18px">{l.title}</h1>
+        <h1 className="text-[18px]">{l.title}</h1>
         <Link
           href={`/${lang}/admin/projects/new`}
-          className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-1 text-15px"
-          style={{ color: "var(--on-acc)" }}
+          className="border-2 border-(--ink) rounded-(--r) bg-(--acc) px-3 py-1 text-[15px] text-(--on-acc)"
         >
           + {l.new}
         </Link>
       </div>
       {items.length === 0 ? (
-        <p className="text-14px" style={{ color: "var(--mut)" }}>
+        <p className="text-[14px] text-(--mut)">
           {l.empty}
         </p>
       ) : (
-        <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-13px shadow-[4px_4px_0_var(--shadow-c)]">
+        <table className="w-full border-2 border-(--ink) rounded-(--r) bg-(--card) text-[13px] shadow-[4px_4px_0_var(--shadow-c)]">
           <thead>
             <tr className="text-left">
               <th className="p-2">{l.slug}</th>
@@ -62,7 +61,7 @@ export default async function AdminProjectsPage({ params }: { params: Promise<{ 
                 <td className="p-2">{item.tags.join(", ")}</td>
                 <td className="p-2">{item.project.updatedAt.toISOString().slice(0, 10)}</td>
                 <td className="p-2">
-                  <Link href={`/${lang}/admin/projects/${item.project.id}`} style={{ color: "var(--acc)" }}>
+                  <Link href={`/${lang}/admin/projects/${item.project.id}`} className="text-(--acc)">
                     {l.edit}
                   </Link>
                 </td>

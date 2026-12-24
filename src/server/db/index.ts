@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import type { PgliteDatabase } from "drizzle-orm/pglite";
 import pg from "pg";
@@ -19,10 +20,30 @@ export function getDb(): Db {
       connectionString: requireEnv("DATABASE_URL"),
       max: Number.isFinite(max) && max > 0 ? max : 10,
     });
+    // Sans écouteur, une coupure de la base ferait planter le processus.
+    pool.on("error", (e) => console.error("Connexion Postgres perdue :", e.message));
     globalThis.__portfolioPool = pool;
     globalThis.__portfolioDb = drizzle(pool, { schema });
   }
   return globalThis.__portfolioDb as Db;
+}
+
+/** Vrai si la base répond dans le délai imparti (sonde de santé). */
+export async function pingDb(timeoutMs = 3000): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      getDb().execute(sql`select 1`),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error("timeout")), timeoutMs);
+      }),
+    ]);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function setDbOverride(db: AnyDb | undefined): void {

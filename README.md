@@ -37,9 +37,9 @@ npm run dev
 ```bash
 cp .env.example .env   # puis éditer
 docker compose up -d --build                 # dev : app sur :3000
-# prod (VPS) :
-docker compose -f docker-compose.yml -f docker/docker-compose.prod.yml up -d --build   # + Caddy (80/443)
 ```
+
+Production (VPS) : suivre `DEPLOIEMENT.md`.
 
 ## Principes
 
