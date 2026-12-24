@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SignOutButton } from "@/components/sign-out-button";
 import { getDictionary } from "@/i18n/dictionaries";
 import { requireAdmin } from "@/server/guards";
 
@@ -17,8 +18,7 @@ export default async function AdminLayout({
   const link = (href: string, label: string) => (
     <Link
       href={href}
-      className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-15px shadow-[4px_4px_0_var(--shadow-c)]"
-      style={{ color: "var(--txt)" }}
+      className="border-2 border-(--ink) rounded-(--r) bg-(--card) px-3 py-1 text-[15px] shadow-[4px_4px_0_var(--shadow-c)] text-(--txt)"
     >
       {label}
     </Link>
@@ -32,6 +32,7 @@ export default async function AdminLayout({
         {link(`/${lang}/admin/games`, nav.games)}
         {link(`/${lang}/admin/audit`, nav.audit)}
         {link(`/${lang}/profile`, nav.profile)}
+        <SignOutButton labels={dict.auth.signOut} lang={lang} />
       </nav>
       {children}
     </main>

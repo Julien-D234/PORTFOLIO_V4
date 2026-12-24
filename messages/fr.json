@@ -3,6 +3,9 @@
     "title": "PORTFOLIO_V4",
     "description": "Portfolio personnel — projets et mini-jeux."
   },
+  "notFound": {
+    "message": "Page introuvable."
+  },
   "theme": {
     "toggle": "Changer de thème",
     "system": "Système",
@@ -42,7 +45,8 @@
       }
     },
     "signOut": {
-      "label": "Se déconnecter"
+      "label": "Se déconnecter",
+      "error": "Échec de la déconnexion. Réessayez."
     }
   },
   "admin": {
@@ -267,6 +271,7 @@
   },
   "welcome": {
     "title": "Activez votre compte",
+    "sessionReplaced": "L'activation remplacera votre session actuelle :",
     "password": "Choisissez votre mot de passe (12–128 caractères)",
     "confirm": "Confirmer le mot de passe",
     "submit": "Activer et se connecter",

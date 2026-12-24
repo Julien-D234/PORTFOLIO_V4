@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ChangePasswordForm } from "@/components/change-password-form";
 import { LanguageForm } from "@/components/profile/language-form";
+import { SignOutButton } from "@/components/sign-out-button";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale } from "@/lib/locale";
 import { requireUser } from "@/server/guards";
@@ -25,18 +26,21 @@ export default async function ProfilePage({ params }: { params: Promise<{ lang: 
   const card = "border-2 border-(--ink) rounded-(--r) bg-(--card) p-4 shadow-[4px_4px_0_var(--shadow-c)]";
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-2xl flex-col gap-6 p-6">
-      <h1 className="text-24px">{p.title}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-[24px]">{p.title}</h1>
+        <SignOutButton labels={dict.auth.signOut} lang={lang} />
+      </div>
 
       <section className={`${card} flex flex-col gap-2`}>
-        <h2 className="text-18px">{p.account.title}</h2>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-14px">
-          <dt style={{ color: "var(--mut)" }}>{p.account.name}</dt>
+        <h2 className="text-[18px]">{p.account.title}</h2>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[14px]">
+          <dt className="text-(--mut)">{p.account.name}</dt>
           <dd className="m-0">{user.name}</dd>
-          <dt style={{ color: "var(--mut)" }}>{p.account.email}</dt>
+          <dt className="text-(--mut)">{p.account.email}</dt>
           <dd className="m-0">{user.email}</dd>
-          <dt style={{ color: "var(--mut)" }}>{p.account.role}</dt>
+          <dt className="text-(--mut)">{p.account.role}</dt>
           <dd className="m-0">{user.role ?? "user"}</dd>
-          <dt style={{ color: "var(--mut)" }}>{p.account.created}</dt>
+          <dt className="text-(--mut)">{p.account.created}</dt>
           <dd className="m-0">
             <time dateTime={user.createdAt.toISOString()}>{user.createdAt.toISOString().slice(0, 10)}</time>
           </dd>
@@ -44,23 +48,23 @@ export default async function ProfilePage({ params }: { params: Promise<{ lang: 
       </section>
 
       <section className={`${card} flex flex-col gap-2`}>
-        <h2 className="text-18px">{p.language.title}</h2>
+        <h2 className="text-[18px]">{p.language.title}</h2>
         <LanguageForm lang={lang} current={user.locale ?? lang} labels={p} />
       </section>
 
       <section className="flex flex-col gap-2">
-        <h2 className="text-18px">{p.password.title}</h2>
+        <h2 className="text-[18px]">{p.password.title}</h2>
         <ChangePasswordForm labels={dict.auth.changePassword} lang={lang} redirectTo={`/${lang}/profile`} />
       </section>
 
       <section className={`${card} flex flex-col gap-2`}>
-        <h2 className="text-18px">{p.stats.title}</h2>
+        <h2 className="text-[18px]">{p.stats.title}</h2>
         {gameStats.length === 0 ? (
-          <p className="text-14px" style={{ color: "var(--mut)" }}>
+          <p className="text-[14px] text-(--mut)">
             {p.stats.empty}
           </p>
         ) : (
-          <table className="w-full text-13px">
+          <table className="w-full text-[13px]">
             <thead>
               <tr className="text-left">
                 <th className="p-1">{p.stats.game}</th>
@@ -73,7 +77,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ lang: 
               {gameStats.map((s) => (
                 <tr key={s.gameId} className="border-t border-(--line)">
                   <td className="p-1">
-                    <a href={`/${lang}/games/${s.slug}`} style={{ color: "var(--acc)" }}>
+                    <a href={`/${lang}/games/${s.slug}`} className="text-(--acc)">
                       {s.title}
                     </a>
                   </td>
