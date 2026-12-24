@@ -8,7 +8,8 @@ Branche : `vibe/deploiement` (basée sur `vibe/gel-mini-jeux`, remplace `vibe/et
 - [x] HSTS limité au site
 - [x] CI : pile de production complète en HTTPS (`scripts/ci-stack.sh`)
 - [x] `DEPLOIEMENT.md` réécrit : compte admin, mises à jour avec migrations, retour arrière
-- [ ] Merge des trois PR, puis exécution sur le VPS étape par étape avec Julien
+- [x] Better Auth 1.7.32 (faille GHSA-q747-mqgr-4gh7, fonction non utilisée ici, mais bloquante en CI)
+- [ ] Merge de la PR unique `vibe/deploiement`, puis exécution sur le VPS étape par étape avec Julien
 
 ---
 

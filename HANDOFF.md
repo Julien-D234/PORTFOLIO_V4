@@ -3,8 +3,8 @@
 Projet reconstruit de zéro dans `Julien-D234/PORTFOLIO_V4` (l'ancien `PORTFOLIO_V3` reste en référence).
 
 État : étapes 1 à 6 livrées, étape 7 (mini-jeux) **reportée par Julien** et gelée (`GAMES_ENABLED`), étape 8 (production)
-préparée mais pas exécutée. Branches à merger dans cet ordre : `vibe/fix-styles`, `vibe/gel-mini-jeux`,
-`vibe/deploiement`. `vibe/etape-8-prod` est remplacée par cette dernière. Suite : `DEPLOIEMENT.md`, étape par étape avec Julien.
+préparée mais pas exécutée. Une seule PR à merger : `vibe/deploiement`, qui contient
+`vibe/fix-styles` et `vibe/gel-mini-jeux`, et remplace `vibe/etape-8-prod` (PR #17). Suite : `DEPLOIEMENT.md`, étape par étape avec Julien.
 
 ## Décisions actées
 
